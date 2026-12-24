@@ -3,9 +3,7 @@
 
 struct Vec3 {
     double x, y, z;
-    Vec3 operator+(Vec3 other) const { return {x + other.x, y + other.y, z + other.z}; }
     Vec3 operator-(Vec3 other) const { return {x - other.x, y - other.y, z - other.z}; }
-    Vec3 operator*(double factor) const { return {x * factor, y * factor, z * factor}; }
 };
 
 double dot(Vec3 left, Vec3 right) {
@@ -16,11 +14,6 @@ Vec3 cross(Vec3 left, Vec3 right) {
     return {left.y * right.z - left.z * right.y,
             left.z * right.x - left.x * right.z,
             left.x * right.y - left.y * right.x};
-}
-
-Vec3 normalize(Vec3 vector) {
-    double length = std::sqrt(dot(vector, vector));
-    return length > 0 ? vector * (1 / length) : Vec3{};
 }
 
 struct Vec4 { double x, y, z, w; };
@@ -43,9 +36,8 @@ struct Matrix {
         return result;
     }
 
-    Vec4 transform(Vec3 vector, double w) const {
-        // У точки w = 1, у направления w = 0, поэтому перенос на него не действует.
-        double input[] = {vector.x, vector.y, vector.z, w};
+    Vec4 transform(Vec3 vector) const {
+        double input[] = {vector.x, vector.y, vector.z, 1};
         double output[dimension]{};
         for (int row = 0; row < dimension; ++row)
             for (int column = 0; column < dimension; ++column)
