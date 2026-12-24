@@ -1,0 +1,5 @@
+*.exe
+*.o
+frames/
+*.gif
+__pycache__/
